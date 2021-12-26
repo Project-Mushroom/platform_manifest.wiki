@@ -213,7 +213,7 @@ DEVICE_PACKAGE_OVERLAYS += \
     <string name="miku_maintainer_uri" translatable="false">您的自定义 URL</string>
 ```
 
-具体请参考[这条 Commit](https://github.com/Undying-yueyue/Miku_device_xiaomi_violet/commit/4f7e7921592de9d592aa4b370dbc061695b43707)
+具体请参考[这条 Commit](https://github.com/Miku-UI-Devices/Miku_device_xiaomi_violet/commit/13fe94cf600126509ca32b28f06aaa29f2e83a3c)
 
 ***
 
