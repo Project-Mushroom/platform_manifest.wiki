@@ -165,7 +165,7 @@ OFFICIAL 是官方构建类型，由官方服务器进行编译。
 * 不要写出 Neverallow 的规则，即不要使用 SELINUX_IGNORE_NEVERALLOWS 标签
 * SafetyNet CTS 验证通过
 * 不要使用预编译内核，您对内核做的任何改动都应该对所有人透明可见
-* 使用自己维护的 vendor blobs
+* 使用自己维护的 Vendor Blobs
 
 > 同时我们不仅仅会检查您的设备配置文件，还会对您近期对您维护的设备的 Commit 行为进行质量评估。
 
