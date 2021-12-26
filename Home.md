@@ -154,12 +154,20 @@ OFFICIAL 是官方构建类型，由官方服务器进行编译。
 
 * 已向我们申请社区版维护并通过
 * 设备 SELinux 状态为 Enforcing（强制执行）
-* SafetyNet CTS 验证通过
 * 系统不能出现影响使用的 Bug
+* 使用自己维护的内核
 * **有长期维护您的设备的意愿**
 * **在 GitHub 上公开您规范提交的设备配置仓库**
+* **❤热爱Miku的一颗心！❤**
 
-> 同时我们不仅仅会检查您的设备配置文件，还会对您近期的 Commit 行为进行质量评估。
+而以下要求也建议尽量满足：
+
+* 不要写出Neverallow的规则，即不要使用SELINUX_IGNORE_NEVERALLOWS标签
+* SafetyNet CTS 验证通过
+* 不要使用预编译内核，您对内核做的任何改动都应该对所有人透明可见
+* 使用自己维护的vendor blobs
+
+> 同时我们不仅仅会检查您的设备配置文件，还会对您近期对您维护的设备的 Commit 行为进行质量评估。
 
 <br>
 
@@ -260,12 +268,6 @@ DEVICE_PACKAGE_OVERLAYS += \
 您可以通过以下命令添加 Commit 作者：
 ```shell
 git commit --author="USERNAME <EMAIL@EXAMPLE.COM>" 
-```
-<br>
-
-您可以通过在 Commit 的末尾添加以下信息来说明这条 Commit 由您签字发出：
-```
-Signed-off-by: USERNAME <EMAIL@EXAMPLE.COM>
 ```
 
 <br>
