@@ -1,0 +1,300 @@
+![](https://raw.githubusercontent.com/Project-Mushroom/platform_manifest/snow/img/MikuUI.png)
+> 欢迎来到 Miku UI wiki！
+# 什么是 Miku UI 捏！
+Miku UI 是一个基于 AOSP-CAF 的系统，专注于性能优化与和 Miku 有关的 UI 美化～
+
+因此，我们的项目中可能会含有大量 Miku (ミク) 元素、、
+
+唔...！？
+
+您也喜欢 Miku 吗！
+
+那快通过 wiki 了解一下我们罢！
+
+***
+
+
+## 什么是 AOSP-CAF
+
+唔、、我们的系统是基于 AOSP-CAF 哒～
+> 什么是 AOSP-CAF 捏！
+
+[AOSP](https://source.android.google.cn/) 是 Google 公司的 Android 开源项目，我们可从中获取构建安卓系统所需的代码。
+
+[CAF](http://source.codeaurora.cn/) 的全称是 `Code Aurora Forum`，它是高通公司（Qualcomm™）为适配自身芯片所从 AOSP 修改的项目开源社区。
+
+也就是说，我们的系统在搭载高通芯片的设备上能够得到更好的性能提升哟～
+
+***
+
+
+## 如何获取构建 Miku UI 的材料
+
+我们知道，构建安卓系统离不开一大堆文件
+
+而 `Device Configuration` 是比较重要的、、
+
+对于 `Kernel Source`，请尽量使用基于 CAF Tag 的内核哦！
+
+一般而言，`Vendor Blob` 都可以在 GitHub 上查找或者手动提取～
+
+<br>
+
+**如果您的设备已经有安卓 12 的 Device Configuration**
+
+那么首先恭喜您，也许您很快就能用上 Miku UI 力～
+
+> 如果您不懒，并且真的很想使用 Miku UI 但却又找不到人帮你您适配
+>
+> ~~这说明您也没人要QAQ~~
+>
+> 您可以尝试自己动手适配
+
+<br>
+
+`ify` 是指对已有设备树进行修改，以适配新系统的行为。
+
+`[project-name]` 所指的是 ify 之前的项目名称，例如：“aosp”。
+
+`[codename]` 所指的是设备代号。
+
+`-` 和 `+` 显示的是它们的变化。
+
+通常，ify 步骤仅需要短短几步：
+
+ * 修改 `AndroidProducts.mk`
+```makefile
+...
+- PRODUCT_MAKEFILES := \
+     $(LOCAL_DIR)/[project-name]_[codename].mk
++ PRODUCT_MAKEFILES := \
+     $(LOCAL_DIR)/miku_[codename].mk
+
+- COMMON_LUNCH_CHOICES := \
+     [project-name]_[codename]-user \
+     [project-name]_[codename]-userdebug \
+     [project-name]_[codename]-eng
++ COMMON_LUNCH_CHOICES := \
+     miku_[codename]-user \
+     miku_[codename]-userdebug \
+     miku_[codename]-eng
+```
+
+<br>
+
+ * 修改 `[project-name]_[codename].mk`
+
+```makefile
+...
+- # Inherit some common [project-name] stuff.
++ # Inherit some common miku stuff.
+- $(call inherit-product, vendor/[project-name]/build/product/*.mk)
++ $(call inherit-product, vendor/miku/build/product/miku_product.mk)
+...
+# Device identifier. This must come after all inclusions.
+- PRODUCT_NAME := [project-name]_[codename]
++ PRODUCT_NAME := miku_[codename]
+...
+```
+
+但是事情也许往往没有那么简单
+
+其他系统的 Device Configuration 可能会与 Miku UI 存在部分差异
+
+您可能还需要修改 `device.mk`
+
+请优先留意您抓取的日志，它们很重要，能够最直观地体现出您的问题。
+
+***
+
+
+## 构建类型
+
+**现支持的构建类型有：**
+
+* UNOFFICIAL（非官方版）
+
+* COMMUNITY（社区版）
+
+* OFFICIAL（官方版）
+
+<br>
+
+UNOFFICIAL 是默认的构建类型。
+
+> 我们强烈建议您不要公开发布非官方版本的 ROM。
+
+<br>
+
+COMMUNITY 通过申请后可进行构建，并将被上传至官方下载站。
+
+<br>
+
+OFFICIAL 是官方构建类型，由官方服务器进行编译。
+
+<br>
+
+若要申请相关维护或是问询相关事宜，请在我们的设备仓库发起 Issue。
+
+***
+
+### 如何申请社区版维护
+
+自您维护 UNOFFICIAL 构建类型的 ROM 一周起，若系统稳定运行且功能正常
+
+您就可以考虑申请社区版维护啦～
+
+我们对社区版的 SELinux 状态不做强制要求，也允许有一点无关紧要的 Bug 存在。
+
+请注意： 社区版 ROM 由维护者自行构建并维护。
+
+### 如何申请官方版维护
+
+您必须满足以下要求：
+
+* 已向我们申请社区版维护并通过
+* 设备 SELinux 状态为 Enforcing（强制执行）
+* SafetyNet CTS 验证通过
+* 系统不能出现影响使用的 Bug
+* **有长期维护您的设备的意愿**
+* **在 GitHub 上公开您规范提交的设备配置仓库**
+
+> 同时我们不仅仅会检查您的设备配置文件，还会对您近期的 Commit 行为进行质量评估。
+
+<br>
+
+请注意： 官方版维护仍需维护者进行更新改进设备树。（至少确保每月排查）
+
+**如果在您官方维护过程中出现不规范提交、Kang 提交行为，一经我们发现，您将会被降至社区版维护。**
+
+***
+
+
+## 如何启用 Gapps 构建
+
+如果您要临时启用 Gapps 构建，请在终端执行：
+```shell
+export MIKU_GAPPS=true
+```
+
+或者您可以在 miku 设备的 Makefile 配置文件中定义：
+```makefile
+MIKU_GAPPS := true
+```
+
+***
+
+
+## 如何添加您的编译者信息
+
+在设备 Makefile 配置文件中定义：
+```
+MIKU_MASTER := YOURNAME #默认编译者为 BuildBot
+```
+
+如果您想实现点击您的信息跳转到您自定义的 URL 而不是官方仓库、、
+
+请在您定义 Overlay 的 Makefile 配置文件中添加一条：
+```makefile
+DEVICE_PACKAGE_OVERLAYS += \
+    $(LOCAL_PATH)/overlay-miku
+```
+
+并在根目录的 `overlay-miku/packages/apps/Settings/res/values/miku_strings.xml` 中添加：
+```xml
+    <string name="miku_maintainer_uri" translatable="false">您的自定义 URL</string>
+```
+
+具体请参考[这条 Commit](https://github.com/Undying-yueyue/Miku_device_xiaomi_violet/commit/4f7e7921592de9d592aa4b370dbc061695b43707)
+
+***
+
+
+## 规范提交
+
+规范提交是一种好习惯，它不仅仅能够帮助阅读者更好理解您的代码
+
+也能够让您的修改行为有迹可寻。
+
+
+> 如果您想参与 Miku UI 的构建并在 GitHub 上开设了仓库
+> 
+> 请务必规范提交！
+
+<br>
+
+规范提交的要点有以下几点：
+
+<br>
+
+ * **总结**
+
+总结（Summary）必须明确指出您这条 Commit 做了什么，或是点明改动内容的主题。
+
+<br>
+
+ * **解释**
+
+解释（Description）应围绕 Commit 的内容进行扼要展开。
+
+<br>
+
+ * **用语**
+
+**请使用英语（English）提交 Commit**
+
+您可以根据自己的喜好来拟写，但是请确保不要有低级的拼写错误和语法问题。
+
+<br>
+
+ * **代码贡献者信息**
+ 
+**如果提交并不是您独自所作的，请务必携带上作者或者协作者的贡献信息！**
+
+> **USERNAME** 代表作者或协作者的 GitHub 用户名。
+> 
+> **EMAIL@EXAMPLE.COM** 代表作者或协作者的 GitHub 提交邮箱。
+
+<br>
+
+您可以通过以下命令添加 Commit 作者：
+```shell
+git commit --author="USERNAME <EMAIL@EXAMPLE.COM>" 
+```
+<br>
+
+您可以通过在 Commit 的末尾添加以下信息来说明这条 Commit 由您签字发出：
+```
+Signed-off-by: USERNAME <EMAIL@EXAMPLE.COM>
+```
+
+<br>
+
+您可以在 Commit 的末尾添加以下信息来说明这条 Commit 由其他人共同协作：
+```
+Co-authored-by: USERNAME <user@users.noreply.github.com>
+```
+
+<br>
+
+我们推荐您使用 `USERNAME <USERNAME@users.noreply.github.com>` 来代替作者或者协作者的署名及邮箱
+
+这样不仅有助于保护协作者的隐私，而且能够方便添加作者或协作者的贡献信息。
+
+<br>
+
+参考资料：
+* [Co-authored commits 相关文档](https://docs.github.com/en/pull-requests/committing-changes-to-your-project/creating-and-editing-commits/creating-a-commit-with-multiple-authors#creating-co-authored-commits-on-the-command-line)
+
+***
+
+
+## 如何为 Miku UI 做贡献
+
+如果您有什么比较好的想法的话、、
+
+欢迎发邮件到我们的邮箱
+
+或者直接提交您的 PR 到我们的相关仓库就好啦
+
+感谢您对 Miku UI 的支持～
