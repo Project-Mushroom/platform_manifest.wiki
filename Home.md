@@ -1,6 +1,6 @@
 ![](https://raw.githubusercontent.com/Project-Mushroom/platform_manifest/snow/img/MikuUI.png)
 > 欢迎来到 Miku UI wiki！
-# 什么是 Miku UI 捏！
+
 Miku UI 是一个基于 AOSP-CAF 的系统，专注于性能优化与和 Miku 有关的 UI 美化～
 
 因此，我们的项目中可能会含有大量 Miku (ミク) 元素、、
@@ -10,6 +10,14 @@ Miku UI 是一个基于 AOSP-CAF 的系统，专注于性能优化与和 Miku �
 您也喜欢 Miku 吗！
 
 那快通过 wiki 了解一下我们罢！
+
+* [什么是 AOSP-CAF](https://github.com/Project-Mushroom/platform_manifest/wiki#%E4%BB%80%E4%B9%88%E6%98%AF-aosp-caf)
+* [如何获取构建 Miku UI 的材料](https://github.com/Project-Mushroom/platform_manifest/wiki#%E5%A6%82%E4%BD%95%E8%8E%B7%E5%8F%96%E6%9E%84%E5%BB%BA-miku-ui-%E7%9A%84%E6%9D%90%E6%96%99)
+* [构建类型相关](https://github.com/Project-Mushroom/platform_manifest/wiki#%E6%9E%84%E5%BB%BA%E7%B1%BB%E5%9E%8B%E7%9B%B8%E5%85%B3)
+* [如何启用 Gapps 构建](https://github.com/Project-Mushroom/platform_manifest/wiki#%E5%A6%82%E4%BD%95%E5%90%AF%E7%94%A8-gapps-%E6%9E%84%E5%BB%BA)
+* [如何添加您的编译者信息](https://github.com/Project-Mushroom/platform_manifest/wiki#%E5%A6%82%E4%BD%95%E6%B7%BB%E5%8A%A0%E6%82%A8%E7%9A%84%E7%BC%96%E8%AF%91%E8%80%85%E4%BF%A1%E6%81%AF)
+* [规范提交](https://github.com/Project-Mushroom/platform_manifest/wiki#%E8%A7%84%E8%8C%83%E6%8F%90%E4%BA%A4)
+* [如何为 Miku UI 做贡献](https://github.com/Project-Mushroom/platform_manifest/wiki#%E5%A6%82%E4%BD%95%E4%B8%BA-miku-ui-%E5%81%9A%E8%B4%A1%E7%8C%AE)
 
 ***
 
@@ -136,7 +144,7 @@ OFFICIAL 是官方构建类型，由官方服务器进行编译。
 
 <br>
 
-若要申请相关维护或是问询相关事宜，请在我们的设备仓库发起 Issue。
+若要申请相关维护或是问询相关事宜，请在我们的[设备仓库](https://github.com/Miku-UI-Devices/Miku_device_List)发起 Issue。
 
 ***
 
@@ -174,8 +182,6 @@ OFFICIAL 是官方构建类型，由官方服务器进行编译。
 * SafetyNet CTS 验证通过
 * 不要使用预编译内核，您对内核做的任何改动都应该对所有人透明可见
 * 使用自己维护的 Vendor Blobs
-
-> 同时我们不仅仅会检查您的设备配置文件，还会对您近期对您维护的设备的 Commit 行为进行质量评估。
 
 <br>
 
