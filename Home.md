@@ -288,7 +288,7 @@ git commit --author="USERNAME <EMAIL@EXAMPLE.COM>"
 
 您可以在 Commit 的末尾添加以下信息来说明这条 Commit 由其他人共同协作：
 ```
-Co-authored-by: USERNAME <user@users.noreply.github.com>
+Co-authored-by: USERNAME <EMAIL@EXAMPLE.COM>
 ```
 
 <br>
