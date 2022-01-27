@@ -146,6 +146,8 @@ OFFICIAL 是官方构建类型，由官方服务器进行编译。
 
 若要申请相关维护或是问询相关事宜，请在我们的[设备仓库](https://github.com/Miku-UI-Devices/Miku_device_List)发起 Issue。
 
+**请注意：请不要在我们不知情的情况下发布 COMMUNITY 和 OFFICIAL 构建类型的 ROM。若要发布，请先向我们申请。**
+
 ***
 
 ### 如何申请社区版维护
@@ -224,10 +226,12 @@ DEVICE_PACKAGE_OVERLAYS += \
 
 并在根目录的 `overlay-miku/packages/apps/Settings/res/values/miku_strings.xml` 中添加：
 ```xml
+<resources>
     <string name="miku_maintainer_uri" translatable="false">您的自定义 URL</string>
+</resources>
 ```
 
-具体请参考[这条 Commit](https://github.com/Miku-UI-Devices/Miku_device_xiaomi_violet/commit/13fe94cf600126509ca32b28f06aaa29f2e83a3c)
+具体请参考[这条 Commit](https://github.com/Miku-UI-Devices/Miku_device_xiaomi_violet/commit/a062019de7a4ed4b7be0da5cfb6699f45312f781)
 
 ***
 
