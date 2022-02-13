@@ -1,7 +1,7 @@
 ![](https://raw.githubusercontent.com/Project-Mushroom/platform_manifest/snow/img/MikuUI.png)
 > 欢迎来到 Miku UI wiki！
 
-Miku UI 是一个基于 AOSP-CAF 的系统，专注于性能优化与和 Miku 有关的 UI 美化～
+Miku UI 是一个基于 AOSP 的系统，专注于性能优化与和 Miku 有关的 UI 美化～
 
 因此，我们的项目中可能会含有大量 Miku (ミク) 元素、、
 
@@ -11,7 +11,7 @@ Miku UI 是一个基于 AOSP-CAF 的系统，专注于性能优化与和 Miku �
 
 那快通过 wiki 了解一下我们罢！
 
-* [什么是 AOSP-CAF](https://github.com/Project-Mushroom/platform_manifest/wiki#%E4%BB%80%E4%B9%88%E6%98%AF-aosp-caf)
+* [什么是 AOSP&CAF](https://github.com/Project-Mushroom/platform_manifest/wiki#%E4%BB%80%E4%B9%88%E6%98%AF-aosp&caf)
 * [如何获取构建 Miku UI 的材料](https://github.com/Project-Mushroom/platform_manifest/wiki#%E5%A6%82%E4%BD%95%E8%8E%B7%E5%8F%96%E6%9E%84%E5%BB%BA-miku-ui-%E7%9A%84%E6%9D%90%E6%96%99)
 * [构建类型相关](https://github.com/Project-Mushroom/platform_manifest/wiki#%E6%9E%84%E5%BB%BA%E7%B1%BB%E5%9E%8B%E7%9B%B8%E5%85%B3)
 * [如何启用 Gapps 构建](https://github.com/Project-Mushroom/platform_manifest/wiki#%E5%A6%82%E4%BD%95%E5%90%AF%E7%94%A8-gapps-%E6%9E%84%E5%BB%BA)
@@ -22,10 +22,10 @@ Miku UI 是一个基于 AOSP-CAF 的系统，专注于性能优化与和 Miku �
 ***
 
 
-## 什么是 AOSP-CAF
+## 什么是 AOSP&CAF
 
-唔、、我们的系统是基于 AOSP-CAF 哒～
-> 什么是 AOSP-CAF 捏！
+唔、、我们的系统是基于 AOSP 的哟
+> 什么是 AOSP&CAF 捏！
 
 [AOSP](https://source.android.google.cn/) 是 Google 公司的 Android 开源项目，我们可从中获取构建安卓系统所需的代码。
 
