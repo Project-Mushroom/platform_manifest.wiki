@@ -177,6 +177,7 @@ OFFICIAL 是官方构建类型，由官方服务器进行编译。
 * 设备 SELinux 状态为 Enforcing（强制执行）
 * 系统不能出现影响使用的 Bug
 * 使用自己维护的 Kernel Source
+* 多手 device 是绝对不可以的，如果是二手 device 的话，则最少保证你对此 device 的贡献大于原作者
 
 而以下要求也建议尽量满足：
 
